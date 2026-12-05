@@ -1,0 +1,39 @@
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Build directories
+/build/
+build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Gradle & Kotlin
+.gradle/
+.kotlin/
+local.properties
+
+# IntelliJ IDEA / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Other editors
+.vscode/
+*.swp
+*.swo
+*~
+
+# Profiling / logs
+*.hprof
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
