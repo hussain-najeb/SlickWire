@@ -13,12 +13,15 @@ import org.foss.slickwire.R
 @Immutable
 data class ColorPallet(
     val accent: Color = Color(0xFF3584E4), // this is blue
-    val background: Color = Color(0xFF242424), // for background
+    val background: Color = Color(0xFF222226), // for background
     val white: Color = Color.White,
-    val headerBar: Color = Color(0xFF303030), // for app top bar color
-    val card: Color = Color(0x14FFFFFF), // card colors, container color at least
+    val headerBar: Color = Color(0xFF343437), // for app top bar color
+    val card: Color = Color(0xFF343437), // card colors, container color at least
     val offWhiteColor: Color = Color(0x99FFFFFF),
     val separator: Color = Color(0x14FFFFFF), // color of separator line
+    val highlightedPressed: Color = Color(0xFF434347), // for components who are not pressed but need to be highlighted
+    val pressedComponents: Color = Color(0xFF565659),
+    val transparent: Color = Color.Transparent,
 )
 
 val Colors = ColorPallet()
