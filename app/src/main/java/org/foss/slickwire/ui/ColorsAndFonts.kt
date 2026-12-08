@@ -14,15 +14,17 @@ import org.foss.slickwire.R
 data class ColorPallet(
     val accent: Color = Color(0xFF3584E4), // this is blue
     val background: Color = Color(0xFF222226), // for background, this also is used in the text for the highlight button
-    val white: Color = Color.White,
-    val offWhiteColor: Color = Color(0x99FFFFFF),
     val headerBar: Color = Color(0xFF343437), // for app top bar color
     val card: Color = Color(0xFF343437), // card colors, container color at least
     val separator: Color = Color(0x14FFFFFF), // color of separator line
     val lightComp: Color = Color(0xFF434347), // for components who are not pressed but need to be highlighted
     val pressedComponents: Color = Color(0xFF565659), // for buttons that need to be a curtain color when pressed
     val highlightedButton: Color = Color(0xFFebebee), // default color for high priority buttons
-    val textFieldBorder: Color = Color(0xFF7f8a96), // this is for the focused text field
+    val  componentBorder: Color = Color(0xFF7f8a96), // this is for the focused items that need a border
+    val white: Color = Color.White,
+    val offWhiteColor: Color = Color(0x99FFFFFF),
+    val activeSegButton: Color = Color(0xff6d6d6f),
+    val inActiveSegButton: Color = Color(0xFF48484b),
     val transparent: Color = Color.Transparent,
 )
 
