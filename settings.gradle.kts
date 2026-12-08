@@ -20,4 +20,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "SlickWire"
-include(":app")
+include(":app", ":terminal-emulator", ":terminal-view")

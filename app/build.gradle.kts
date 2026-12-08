@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "org.foss.slickwire"
     compileSdk = 37
+    ndkVersion = "27.3.13750724"
 
     defaultConfig {
         applicationId = "org.foss.slickwire"
@@ -31,9 +32,15 @@ android {
     buildFeatures {
         compose = true
     }
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
 }
 
 dependencies {
+    implementation(project(":terminal-emulator"))
+    implementation(project(":terminal-view"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
