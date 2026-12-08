@@ -121,10 +121,6 @@ fun exampleTopBar() {
             navController = navController,
             image = R.drawable.back_button,
             onClick = {}
-        ) {
-
-        }
+        ) {}
     }
-
-
 }

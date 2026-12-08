@@ -22,6 +22,7 @@ data class ColorPallet(
     val lightComp: Color = Color(0xFF434347), // for components who are not pressed but need to be highlighted
     val pressedComponents: Color = Color(0xFF565659), // for buttons that need to be a curtain color when pressed
     val highlightedButton: Color = Color(0xFFebebee), // default color for high priority buttons
+    val textFieldBorder: Color = Color(0xFF7f8a96), // this is for the focused text field
     val transparent: Color = Color.Transparent,
 )
 
@@ -35,22 +36,17 @@ val AppFont = FontFamily(
 
 // component fonts
 object CompFonts {
-    val title1 = TextStyle(
+    val largeText = TextStyle( // title1
         fontFamily = AppFont,
         fontWeight = FontWeight.SemiBold,
         fontSize = 27.sp
     )
-    val title2 = TextStyle(
+    val labelText = TextStyle( // title2
         fontFamily = AppFont,
         fontWeight = FontWeight.SemiBold,
         fontSize = 20.sp
     )
-    val title3 = TextStyle(
-        fontFamily = AppFont,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 20.sp
-    )
-    val title4 = TextStyle(
+    val largeCardsText = TextStyle( // title4
         fontFamily = AppFont,
         fontWeight = FontWeight.SemiBold,
         fontSize = 17.sp
@@ -62,17 +58,12 @@ object CompFonts {
         textAlign = TextAlign.Center,
 
         )
-    val body = TextStyle(
+    val normalCardText = TextStyle( // body
         fontFamily = AppFont,
         fontWeight = FontWeight.Normal,
         fontSize = 15.sp
     )
-    val captionHeading = TextStyle(
-        fontFamily = AppFont,
-        fontWeight = FontWeight.Medium,
-        fontSize = 12.sp
-    )
-    val caption = TextStyle(
+    val cardDescriptionText = TextStyle( // caption
         fontFamily = AppFont,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp
@@ -81,5 +72,11 @@ object CompFonts {
         fontFamily = AppFont,
         fontWeight = FontWeight.Medium,
         fontSize = 15.sp,
+    )
+    val textField = TextStyle(
+        fontFamily = AppFont,
+        fontWeight = FontWeight.Medium,
+        fontSize = 16.sp,
+        color = Colors.white
     )
 }
