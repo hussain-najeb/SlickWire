@@ -86,7 +86,7 @@ private fun BackButton(navController: NavController) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val color by animateColorAsState(
-        targetValue = if (pressed) Colors.highlightedPressed else Colors.transparent,
+        targetValue = if (pressed) Colors.lightComp else Colors.transparent,
         animationSpec = tween(150)
     )
 

@@ -32,9 +32,9 @@ fun StandardButton(
     image: Int,
     onClick: () -> Unit,
 ) {
-    val [interaction, pressed] = presserVals()
+    val [inter, pressed] = presserVals()
     val color by animateColorAsState(
-        targetValue = if (pressed) Colors.highlightedPressed else Colors.transparent,
+        targetValue = if (pressed) Colors.lightComp else Colors.transparent,
         animationSpec = tween(150)
     )
 
@@ -48,7 +48,7 @@ fun StandardButton(
             disabledContainerColor = Color.Unspecified,
             disabledContentColor = Color.Unspecified
         ),
-        interactionSource = interaction
+        interactionSource = inter
     ) {
         Icon(
             painterResource(image),
@@ -69,7 +69,6 @@ fun presserVals(): Pair<MutableInteractionSource, Boolean> {
 @Preview(showBackground = true, backgroundColor = 0xFF222226)
 @Composable
 fun ExampleStandardButton() {
-
     Column(modifier = Modifier.fillMaxSize().padding(40.dp)) {
         StandardButton(
             image = R.drawable.back_button,
@@ -78,5 +77,4 @@ fun ExampleStandardButton() {
             }
         )
     }
-
 }

@@ -13,14 +13,15 @@ import org.foss.slickwire.R
 @Immutable
 data class ColorPallet(
     val accent: Color = Color(0xFF3584E4), // this is blue
-    val background: Color = Color(0xFF222226), // for background
+    val background: Color = Color(0xFF222226), // for background, this also is used in the text for the highlight button
     val white: Color = Color.White,
+    val offWhiteColor: Color = Color(0x99FFFFFF),
     val headerBar: Color = Color(0xFF343437), // for app top bar color
     val card: Color = Color(0xFF343437), // card colors, container color at least
-    val offWhiteColor: Color = Color(0x99FFFFFF),
     val separator: Color = Color(0x14FFFFFF), // color of separator line
-    val highlightedPressed: Color = Color(0xFF434347), // for components who are not pressed but need to be highlighted
-    val pressedComponents: Color = Color(0xFF565659),
+    val lightComp: Color = Color(0xFF434347), // for components who are not pressed but need to be highlighted
+    val pressedComponents: Color = Color(0xFF565659), // for buttons that need to be a curtain color when pressed
+    val highlightedButton: Color = Color(0xFFebebee), // default color for high priority buttons
     val transparent: Color = Color.Transparent,
 )
 
@@ -32,6 +33,7 @@ val AppFont = FontFamily(
     Font(R.font.adwaita_sans_big,     FontWeight.SemiBold),  // 600
 )
 
+// component fonts
 object CompFonts {
     val title1 = TextStyle(
         fontFamily = AppFont,
@@ -74,5 +76,10 @@ object CompFonts {
         fontFamily = AppFont,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp
+    )
+    val button = TextStyle(
+        fontFamily = AppFont,
+        fontWeight = FontWeight.Medium,
+        fontSize = 15.sp,
     )
 }
