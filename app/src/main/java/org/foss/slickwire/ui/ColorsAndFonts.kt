@@ -56,8 +56,9 @@ object CompFonts {
     val heading = TextStyle(
         fontFamily = AppFont,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 15.sp,
+        fontSize = 16.sp,
         textAlign = TextAlign.Center,
+
         )
     val body = TextStyle(
         fontFamily = AppFont,

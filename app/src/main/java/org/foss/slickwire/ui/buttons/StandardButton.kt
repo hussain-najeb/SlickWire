@@ -4,6 +4,9 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -18,17 +21,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import org.foss.slickwire.R
 import org.foss.slickwire.ui.Colors
 
 
 
 @Composable
 fun StandardButton(
-    modifier: Modifier,
-    icon: Int,
+    modifier: Modifier = Modifier,
+    image: Int,
     onClick: () -> Unit,
 ) {
-    val (interaction, pressed) = presserVals()
+    val [interaction, pressed] = presserVals()
     val color by animateColorAsState(
         targetValue = if (pressed) Colors.highlightedPressed else Colors.transparent,
         animationSpec = tween(150)
@@ -47,7 +51,7 @@ fun StandardButton(
         interactionSource = interaction
     ) {
         Icon(
-            painterResource(icon),
+            painterResource(image),
             contentDescription = null,
             tint = Colors.white
         )
@@ -62,12 +66,17 @@ fun presserVals(): Pair<MutableInteractionSource, Boolean> {
 }
 
 
-@Preview
+@Preview(showBackground = true, backgroundColor = 0xFF222226)
 @Composable
 fun ExampleStandardButton() {
 
-    StandardButton(
+    Column(modifier = Modifier.fillMaxSize().padding(40.dp)) {
+        StandardButton(
+            image = R.drawable.back_button,
+            onClick = {
 
-    )
+            }
+        )
+    }
 
 }

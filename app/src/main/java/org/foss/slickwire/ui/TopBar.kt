@@ -14,17 +14,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import org.foss.slickwire.R
+import org.foss.slickwire.ui.buttons.StandardButton
 
 @Composable
 fun TopBar(
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     title: String,
-    image: Int,
+    image: Int? = null,
     onClick: (() -> Unit)? = null,
     snackbarHost: (@Composable () -> Unit)? = null,
     navController: NavController,
@@ -42,32 +44,36 @@ fun TopBar(
         containerColor = Color.Unspecified,
         snackbarHost = snackbarHost ?: {},
         topBar = {
-            MediumTopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Colors.headerBar,
-                    scrolledContainerColor = Colors.headerBar,
-                    navigationIconContentColor = Colors.white,
-                    titleContentColor = Colors.white,
-                    actionIconContentColor = Colors.white
-                ),
-                scrollBehavior = scrollBehavior,
-                title = {
-                    Text(
-                        text = title,
-                        style = CompFonts.heading,
-                        modifier = Modifier.padding(8.dp)
-                    )
-                },
-                navigationIcon = {
-                    BackButton(navController)
-                },
-                actions = {
-                    Row {
-                        if (onClick != null)
-
-                    }
-                }
-            )
+            Column {
+                MediumTopAppBar(
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Colors.headerBar,
+                        scrolledContainerColor = Colors.headerBar,
+                        navigationIconContentColor = Colors.white,
+                        titleContentColor = Colors.white,
+                        actionIconContentColor = Colors.white
+                    ),
+                    scrollBehavior = scrollBehavior,
+                    title = {
+                        Text(
+                            text = title,
+                            style = CompFonts.heading,
+                            modifier = Modifier.padding(8.dp),
+                            softWrap = true,
+                            overflow = TextOverflow.Ellipsis,
+                            maxLines = 1
+                        )
+                    },
+                    navigationIcon = {
+                        BackButton(navController)
+                    },
+                    actions = { if (onClick != null && image != null) StandardButton(image = image, onClick = onClick) }
+                )
+                HorizontalDivider(
+                    thickness = 1.dp,
+                    color = Colors.separator
+                )
+            }
         },
         content = content
     )
@@ -79,11 +85,11 @@ private fun BackButton(navController: NavController) {
 
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-
     val color by animateColorAsState(
         targetValue = if (pressed) Colors.highlightedPressed else Colors.transparent,
         animationSpec = tween(150)
     )
+
     IconButton(
         modifier = Modifier.size(36.dp),
         onClick = { navController.popBackStack() },
@@ -110,7 +116,14 @@ fun exampleTopBar() {
 
     val navController = rememberNavController()
     Column(modifier = Modifier.fillMaxSize().padding(40.dp)) {
-        BackButton(navController)
+        TopBar(
+            title = "something about a title",
+            navController = navController,
+            image = R.drawable.back_button,
+            onClick = {}
+        ) {
+
+        }
     }
 
 
