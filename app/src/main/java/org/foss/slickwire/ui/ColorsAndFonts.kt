@@ -16,7 +16,7 @@ data class ColorPallet(
     val background: Color = Color(0xFF222226), // for background, this also is used in the text for the highlight button
     val headerBar: Color = Color(0xFF343437), // for app top bar color
     val card: Color = Color(0xFF343437), // card colors, container color at least
-    val separator: Color = Color(0x14FFFFFF), // color of separator line
+    val separator: Color = Color(0xFF202025), // color of separator line
     val lightComp: Color = Color(0xFF434347), // for components who are not pressed but need to be highlighted
     val pressedComponents: Color = Color(0xFF565659), // for buttons that need to be a curtain color when pressed
     val highlightedButton: Color = Color(0xFFebebee), // default color for high priority buttons

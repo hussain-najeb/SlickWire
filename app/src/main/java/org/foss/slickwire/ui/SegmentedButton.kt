@@ -34,7 +34,7 @@ fun <T> SegButtons(
             .fillMaxWidth()
             .clip(RoundedCornerShape(9.dp))
             .background(Colors.inActiveSegButton)
-            .padding(5.dp)
+            .padding(4.dp)
             .selectableGroup()
     ) {
         val segmentWidth = maxWidth / options.size
@@ -56,10 +56,9 @@ fun <T> SegButtons(
         Row {
             options.forEach { option ->
                 val value = option.first
-                Box(
-                    Modifier
+                Box(modifier = Modifier
                         .weight(1f)
-                        .height(38.dp)
+                        .height(40.dp)
                         .selectable(
                             selected = value == selectedOption,
                             enabled = enabled,
@@ -93,7 +92,6 @@ fun ExampleSegButton() {
         "third" to "Third"
     )
     var selected by remember { mutableStateOf("something") }
-
     Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
         SegButtons(
             options = options,
