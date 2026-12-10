@@ -72,7 +72,7 @@ fun <T> SegButtons(
                     Text(
                         text = option.second,
                         style = CompFonts.normalCardText,
-                        color = if (enabled) Colors.white else Colors.white.copy(alpha = 0.4f),
+                        color = if (enabled) Colors.white else Colors.offWhiteColor,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

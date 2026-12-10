@@ -17,7 +17,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
@@ -68,7 +67,7 @@ fun TerminalTextBox(
                     Text(
                         "Type Command",
                         style = CompFonts.textField,
-                        color = Color.White.copy(alpha = 0.5f)
+                        color = Colors.offWhiteColor
                     )
                 }
                 inner()

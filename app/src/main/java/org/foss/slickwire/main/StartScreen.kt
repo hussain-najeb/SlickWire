@@ -10,7 +10,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.rememberNavController
 import org.foss.slickwire.ui.Colors
-import org.foss.slickwire.ui.TerminalTextBox
 import org.foss.slickwire.ui.TopBar
 
 @Composable
@@ -34,11 +33,11 @@ fun StartScreen() {
                     .padding(8.dp)
 
             ) {
-                TerminalTextBox(
-                    modifier =,
-                    state =,
-                    onSubmit =
-                )
+//                TerminalTextBox(
+//                    modifier =,
+//                    state =,
+//                    onSubmit =
+//                )
             }
 
         }

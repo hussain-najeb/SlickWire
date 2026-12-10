@@ -71,7 +71,8 @@ object CompFonts {
         fontFamily = AppFont,
         fontWeight = FontWeight.SemiBold,
         fontSize = 16.sp,
-        textAlign = TextAlign.Center
+        textAlign = TextAlign.Center,
+
     )
 
     val termText = TextStyle(
