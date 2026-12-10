@@ -31,16 +31,15 @@ fun TerminalTextBox(
 ) {
 
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(6.dp)
     val color by animateColorAsState(
-        targetValue = if (focused) Colors.componentBorder else Colors.transparent,
+        targetValue = if (focused) Colors.activeComponents else Colors.transparent,
         animationSpec = tween(150)
     )
 
     BasicTextField(
         state = state,
         textStyle = CompFonts.textField,
-        cursorBrush = SolidColor(Colors.componentBorder),
+        cursorBrush = SolidColor(Colors.activeComponents),
         lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 5),
         keyboardOptions = KeyboardOptions(
             autoCorrectEnabled = false,
@@ -53,12 +52,14 @@ fun TerminalTextBox(
         decorator = { inner ->
             Box(
                 Modifier
-                    .clip(shape)
+                    .fillMaxWidth()
+                    .heightIn(min = 60.dp)
+                    .clip(RoundedCornerShape(6.dp))
                     .background(Colors.card)
                     .border(
                         width = if (focused) 2.dp else 0.dp,
                         color = color,
-                        shape = shape,
+                        shape = RoundedCornerShape(6.dp),
                     )
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 contentAlignment = Alignment.CenterStart,

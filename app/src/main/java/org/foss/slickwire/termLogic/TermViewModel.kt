@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.update
 import java.util.*
 
 
-data class BubbleManager( // this class is for the individual bubble
+data class BubbleMan( // this class is for the individual bubble
     val id: UUID,
     val command: String,
     val running: Boolean = true,
@@ -17,8 +17,8 @@ data class BubbleManager( // this class is for the individual bubble
     val exitCode: Int? = null
 )
 
-const val columns = 20
-const val rows = 20
+const val columns = 20 // TODO. add these as datastore stuff
+const val rows = 20 // add these as datastore stuff as well
 
 
 class TermViewModel(application: Application): AndroidViewModel(application) {
@@ -34,10 +34,10 @@ class TermViewModel(application: Application): AndroidViewModel(application) {
         "LANG=C.UTF-8",
     )
 
-    private val _state = MutableStateFlow<TermState>(TermState.Idle)
+    private val _state = MutableStateFlow<TermStateMan>(TermStateMan.Idle)
         val state = _state.asStateFlow()
 
-    private val _messages = MutableStateFlow<List<BubbleManager>>(emptyList())
+    private val _messages = MutableStateFlow<List<BubbleMan>>(emptyList())
         val messages = _messages.asStateFlow()
 
     private val sessions = mutableMapOf<UUID, TerminalSession>()
@@ -45,9 +45,9 @@ class TermViewModel(application: Application): AndroidViewModel(application) {
     fun commandRunner(command: String) {
         val id = UUID.randomUUID()
 
-        _state.value = TermState.CommandRunning
+        _state.value = TermStateMan.TermRunning
 
-        _messages.update { it + BubbleManager(id = id, command = command) }
+        _messages.update { it + BubbleMan(id = id, command = command) }
 
         val client = SessionMan(
             onOutput = { text ->
@@ -60,7 +60,7 @@ class TermViewModel(application: Application): AndroidViewModel(application) {
                 _messages.update { list ->
                     list.map { if (it.id == id) it.copy(running = false, exitCode = code) else it }
                 }
-                _state.value =  if (sessions.isEmpty()) TermState.FinishedCommand else TermState.CommandRunning
+                _state.value =  if (sessions.isEmpty()) TermStateMan.TermDone else TermStateMan.TermRunning
             }
         )
 

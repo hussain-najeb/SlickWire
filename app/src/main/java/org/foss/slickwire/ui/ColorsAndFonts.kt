@@ -20,7 +20,7 @@ data class ColorPallet(
     val lightComp: Color = Color(0xFF434347), // for components who are not pressed but need to be highlighted
     val pressedComponents: Color = Color(0xFF565659), // for buttons that need to be a curtain color when pressed
     val highlightedButton: Color = Color(0xFFebebee), // default color for high priority buttons
-    val  componentBorder: Color = Color(0xFF7f8a96), // this is for the focused items that need a border
+    val activeComponents: Color = Color(0xFF7f8a96), // this is for the focused items that need to seem activated
     val white: Color = Color.White,
     val offWhiteColor: Color = Color(0x99FFFFFF),
     val activeSegButton: Color = Color(0xff6d6d6f),
@@ -36,6 +36,13 @@ val AppFont = FontFamily(
     Font(R.font.adwaita_sans_big,     FontWeight.SemiBold),  // 600
 )
 
+val JetbrainsMono = FontFamily(
+    Font(
+        resId = R.font.jetbrainsmono_regular,
+        weight = FontWeight.Normal
+    )
+)
+
 // component fonts
 object CompFonts {
     val largeText = TextStyle( // title1
@@ -48,7 +55,7 @@ object CompFonts {
         fontWeight = FontWeight.SemiBold,
         fontSize = 20.sp
     )
-    val largeCardsText = TextStyle( // title4
+    val largeCardsText = TextStyle( // title4,
         fontFamily = AppFont,
         fontWeight = FontWeight.SemiBold,
         fontSize = 17.sp
@@ -58,8 +65,22 @@ object CompFonts {
         fontWeight = FontWeight.SemiBold,
         fontSize = 16.sp,
         textAlign = TextAlign.Center,
-
         )
+
+    val userText = TextStyle(
+        fontFamily = AppFont,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 16.sp,
+        textAlign = TextAlign.Center
+    )
+
+    val termText = TextStyle(
+        fontFamily = JetbrainsMono,
+        fontWeight = FontWeight.Normal,
+        fontSize = 15.sp,
+        textAlign = TextAlign.Center
+    )
+
     val normalCardText = TextStyle( // body
         fontFamily = AppFont,
         fontWeight = FontWeight.Normal,
