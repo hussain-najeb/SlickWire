@@ -26,7 +26,7 @@ fun StartScreen(
 
 
     val textState = rememberTextFieldState()
-    val messages by state.messages.collectAsStateWithLifecycle()
+    val messages by state.bubble.collectAsStateWithLifecycle()
 
 
     TopBar(

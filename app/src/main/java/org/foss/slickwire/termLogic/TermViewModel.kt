@@ -14,6 +14,7 @@ data class BubbleMan( // this class is for the individual bubble
     val command: String,
     val running: Boolean = true,
     val output: String = "",
+    val terminated: Boolean = false,
     val exitCode: Int? = null
 )
 
@@ -37,8 +38,8 @@ class TermViewModel(application: Application): AndroidViewModel(application) {
     private val _state = MutableStateFlow<TermStateMan>(TermStateMan.Idle)
         val state = _state.asStateFlow()
 
-    private val _messages = MutableStateFlow<List<BubbleMan>>(emptyList())
-        val messages = _messages.asStateFlow()
+    private val _bubble = MutableStateFlow<List<BubbleMan>>(emptyList())
+        val bubble = _bubble.asStateFlow()
 
     private val sessions = mutableMapOf<UUID, TerminalSession>()
 
@@ -47,17 +48,17 @@ class TermViewModel(application: Application): AndroidViewModel(application) {
 
         _state.value = TermStateMan.TermRunning
 
-        _messages.update { it + BubbleMan(id = id, command = command) }
+        _bubble.update { it + BubbleMan(id = id, command = command) }
 
         val client = SessionMan(
             onOutput = { text ->
-                _messages.update { list ->
+                _bubble.update { list ->
                     list.map { if (it.id == id) it.copy(output = text) else it }
                 }
             },
             onFinish = { code ->
                 sessions.remove(id)
-                _messages.update { list ->
+                _bubble.update { list ->
                     list.map { if (it.id == id) it.copy(running = false, exitCode = code) else it }
                 }
                 _state.value =  if (sessions.isEmpty()) TermStateMan.TermDone else TermStateMan.TermRunning
@@ -79,7 +80,26 @@ class TermViewModel(application: Application): AndroidViewModel(application) {
 
     }
 
+    /**
+     * for killing individual bubbles
+     */
+    fun killProcess(id: UUID) {
+        _bubble.update { bubble ->
+            bubble.map { if (it.id == id) it.copy(terminated = true) else it }
+        }
+        sessions[id]?.finishIfRunning()
+    }
+
+    fun killAll() {
+        sessions.values.toList().forEach { it.finishIfRunning() }
+        sessions.clear()
+        _bubble.value = emptyList()
+        _state.value = TermStateMan.Idle
+    }
+
     override fun onCleared() {
         sessions.values.forEach { it.finishIfRunning() }
+        sessions.clear()
+
     }
 }

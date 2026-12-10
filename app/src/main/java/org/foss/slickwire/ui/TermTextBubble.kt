@@ -14,12 +14,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.foss.slickwire.R
+import org.foss.slickwire.termLogic.TermViewModel
 import org.foss.slickwire.ui.buttons.StandardButton
 import org.foss.slickwire.utils.Copy
 
 @Composable
 fun TermTextBubble(
-    terminalText: String
+    terminalText: String,
+    viewModel: TermViewModel // TODO, add a longpress drop down that adds options like copy, rerun, and save maybe segkilling the thing
 ) {
 
     val clipboard = LocalClipboard.current
@@ -52,6 +54,18 @@ fun TermTextBubble(
                     modifier = Modifier.padding(4.dp),
                     image = R.drawable.copy,
                     onClick = { scope.launch { Copy(clipboard, terminalText) } }
+                )
+                StandardButton(
+                    modifier = Modifier.padding(4.dp),
+                    image = R.drawable.redo,
+                    onClick = {}
+                )
+                StandardButton(
+                    modifier = Modifier.padding(4.dp),
+                    image = R.drawable.terminate,
+                    onClick = {
+                        viewModel.
+                    }
                 )
             }
         }
