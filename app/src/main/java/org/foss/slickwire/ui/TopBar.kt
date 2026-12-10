@@ -112,7 +112,7 @@ private fun BackButton(navController: NavController) {
 
 @Preview(showBackground = true, backgroundColor = 0xFF222226)
 @Composable
-fun exampleTopBar() {
+private fun ExampleTopBar() {
 
     val navController = rememberNavController()
     Column(modifier = Modifier.fillMaxSize().padding(40.dp)) {

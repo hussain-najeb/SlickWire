@@ -66,6 +66,8 @@ class TermViewModel(application: Application): AndroidViewModel(application) {
 
         val session = TerminalSession(
             "/system/bin/sh",
+            // TODO. add like an enum to make users do a proot or the chud android shell,
+            //  like a Debian shell that gets downloaded and an alpine one that already exists
             cwd,
             arrayOf("sh", "-c", command),
             env,

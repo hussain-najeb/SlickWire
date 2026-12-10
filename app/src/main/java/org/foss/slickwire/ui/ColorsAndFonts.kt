@@ -72,15 +72,15 @@ object CompFonts {
         fontFamily = AppFont,
         fontWeight = FontWeight.SemiBold,
         fontSize = 16.sp,
-        textAlign = TextAlign.Center,
+        textAlign = TextAlign.End,
 
     )
 
     val termText = TextStyle(
         fontFamily = JetbrainsMono,
-        fontWeight = FontWeight.Normal,
-        fontSize = 15.sp,
-        textAlign = TextAlign.Center
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 14.sp,
+        textAlign = TextAlign.Start
     )
 
     val normalCardText = TextStyle( // body
@@ -102,6 +102,7 @@ object CompFonts {
         fontFamily = AppFont,
         fontWeight = FontWeight.Medium,
         fontSize = 16.sp,
-        color = Colors.white
+        color = Colors.white,
+        textAlign = TextAlign.Start
     )
 }

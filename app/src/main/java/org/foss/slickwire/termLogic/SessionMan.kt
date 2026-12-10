@@ -10,16 +10,24 @@ class SessionMan(
     private val onFinish: (exitCode: Int) -> Unit
 ): TerminalSessionClient {
 
+    private val exitFooterRegex =
+        Regex("""\n*\[Process completed(?: \((?:code|signal) \d+\))? - press Enter\]$""")
+
+    private fun cleanText(session: TerminalSession): String? =
+        session.emulator?.screen?.transcriptText
+            ?.replace(exitFooterRegex, "")
+            ?.trimEnd()
+
     override fun onTextChanged(changedSession: TerminalSession) {
-        val text = changedSession.emulator?.screen?.transcriptText ?: return
+        val text = cleanText(changedSession) ?: return
         onOutput(text)
     }
 
     override fun onSessionFinished(finishedSession: TerminalSession) {
-        val finalOut = finishedSession.emulator?.screen?.transcriptText.orEmpty()
-        onOutput(finalOut)
+        cleanText(finishedSession)?.let(onOutput)
         onFinish(finishedSession.exitStatus)
     }
+
 
 
     // don't pay much attention to this a lot, boilerplate!

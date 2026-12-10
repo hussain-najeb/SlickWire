@@ -78,7 +78,7 @@ fun TerminalTextBox(
 
 @Preview(showBackground = true, backgroundColor = 0xFF222226)
 @Composable
-fun ExampleTextField() {
+private fun ExampleTextField() {
     val state = TextFieldState()
     Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
         TerminalTextBox(state = state, onSubmit = { } )
