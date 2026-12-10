@@ -2,6 +2,7 @@ package org.foss.slickwire.ui.buttons
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Column
@@ -39,7 +40,9 @@ fun StandardButton(
     )
 
     IconButton(
-        modifier = modifier.size(40.dp),
+        modifier = modifier
+            .size(40.dp)
+            .hoverable(inter),
         onClick = onClick,
         shapes = IconButtonShapes(RoundedCornerShape(6.dp)),
         colors = IconButtonColors(

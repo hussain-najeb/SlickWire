@@ -21,6 +21,7 @@ data class ColorPallet(
     val pressedComponents: Color = Color(0xFF565659), // for buttons that need to be a curtain color when pressed
     val highlightedButton: Color = Color(0xFFebebee), // default color for high priority buttons
     val activeComponents: Color = Color(0xFF7f8a96), // this is for the focused items that need to seem activated
+    val utilitiesColor: Color = Color(0xFF28282c), // for something like the sidebar or the dropdown or some utility boxes
     val white: Color = Color.White,
     val offWhiteColor: Color = Color(0x99FFFFFF),
     val activeSegButton: Color = Color(0xff6d6d6f),
